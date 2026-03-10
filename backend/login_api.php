@@ -7,11 +7,11 @@ $username = "root";
 $password_db = "";
 $dbname = "dion_store";
 
-// Lê os dados JSON ou POST
+// Se for JSON, decodifica
 $input = file_get_contents('php://input');
 $data = json_decode($input, true);
 
-// Se não for JSON, tenta pegar do $_POST
+// Pega os dados de $_POST (que virão do x-www-form-urlencoded) ou do JSON
 $email = trim($_POST['email'] ?? $data['email'] ?? '');
 $password = $_POST['senha'] ?? $data['senha'] ?? '';
 
