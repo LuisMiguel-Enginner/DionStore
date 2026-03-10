@@ -70,18 +70,18 @@ if(isset($_POST['submit'])) {
     <meta name="viewport" content="width=device-width height=device-height initial-scale=1.0 maximum-scale=1.0 user-scalable=0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta charset="utf-8">
-    <link rel="icon" href="/images/dion definitivo branco.png" type="images/dion definitivo branco.png">
+    <link rel="icon" href="images/dion definitivo branco.png" type="images/dion definitivo branco.png">
     <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Work+Sans:300,400,500,700,800%7CPoppins:300,400,700">
-    <link rel="stylesheet" href="/css/bootstrap.css">
-    <link rel="stylesheet" href="/css/fonts.css">
-    <link rel="stylesheet" href="/css/style.css" id="main-styles-link">
-    <link rel="stylesheet" href="/css/cadastro.css" id="main-styles-link">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css" id="main-styles-link">
+    <link rel="stylesheet" href="css/cadastro.css" id="main-styles-link">
     <script src="js/cadastro.js" defer></script>
   </head>
   <body>
     <div class="ie-panel"><a href="http://windows.microsoft.com/en-US/internet-explorer/"><img src="images/dion definitivo branco.png" height="42" width="820" alt="Você está usando um navegador desatualizado. Para uma experiência de navegação mais rápida e segura, atualize gratuitamente hoje."></a></div>
     <div class="preloader">
-      <div class="preloader-logo"><img src="images/dion definitivo branco.png" alt="" width="151" height="44" srcset="images/dion definitivo branco.png"/>
+      <div class="preloader-logo"><img src="images/dion definitivo branco.png" alt="" width="151" height="44"/>
       </div>
       <div class="preloader-body">
         <div id="loadingProgressG">
@@ -100,7 +100,7 @@ if(isset($_POST['submit'])) {
                 <div class="rd-navbar-panel">
                   
                   <button class="rd-navbar-toggle" data-rd-navbar-toggle="#rd-navbar-nav-wrap-1"><span></span></button>
-                 <a class="rd-navbar-brand" href="index.html"><img src="images/dion definitivo branco.png" alt="" width="151" height="44" srcset="images/dion definitivo branco.png"/></a>
+                 <a class="rd-navbar-brand" href="index.html"><img src="images/dion definitivo branco.png" alt="" width="151" height="44"/></a>
                 </div>
                 <div class="rd-navbar-collapse">
                   <button class="rd-navbar-collapse-toggle rd-navbar-fixed-element-1" data-rd-navbar-toggle="#rd-navbar-collapse-content-1"><span></span></button>
