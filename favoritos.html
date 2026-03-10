@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="css/style.css" id="main-styles-link">
   <link rel="stylesheet" href="css/index.css" id="main-styles-link">
   <link rel="stylesheet" href="css/favoritos.css">
-  <link rel="stylesheet" href="backend/favoritos.php">
+  <link rel="stylesheet" href="api/favoritos.php">
   <script src="js/favoritos.js" defer></script>
 
 </head>
@@ -454,7 +454,7 @@
     try {
       const uid = parseInt(userData && userData.id);
       if (uid) {
-        fetch(`backend/favoritos_api.php?action=listar&usuario_id=${uid}`, { method: 'GET', credentials: 'same-origin' })
+        fetch(`api/favoritos_api.php?action=listar&usuario_id=${uid}`, { method: 'GET', credentials: 'same-origin' })
           .then(resp => resp.json())
           .then(data => {
             hideLoadingScreen();
@@ -668,7 +668,7 @@
       if (typeof window.updateFavoritesBadge === 'function') window.updateFavoritesBadge();
     };
     if (uid) {
-      fetch('backend/favoritos_api.php?action=remover&usuario_id=' + uid + '&produto_id=' + pid, { method: 'GET', credentials: 'same-origin' })
+      fetch('api/favoritos_api.php?action=remover&usuario_id=' + uid + '&produto_id=' + pid, { method: 'GET', credentials: 'same-origin' })
         .then(function (r) { return r.json(); })
         .then(function () { doLocalUpdate(); })
         .catch(function () { doLocalUpdate(); });

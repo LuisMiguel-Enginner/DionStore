@@ -108,7 +108,7 @@
 				var userData = null;
 				try { userData = JSON.parse(localStorage.getItem('userData') || 'null'); } catch (e) {}
 				if (userData && userData.id) {
-					fetch('backend/favoritos_api.php?action=listar&usuario_id=' + parseInt(userData.id), { credentials: 'same-origin' })
+					fetch('api/favoritos_api.php?action=listar&usuario_id=' + parseInt(userData.id), { credentials: 'same-origin' })
 						.then(function (r) { return r.json(); })
 						.then(function (data) {
 							if (data && data.success && data.data && Array.isArray(data.data.favoritos)) {

@@ -154,7 +154,7 @@
 
           responseMessage.innerHTML = '<div class="alert alert-info">Processando...</div>';
 
-          fetch('backend/login_api.php', {
+          fetch('api/login.php', {
             method: 'POST',
             body: params
           })
@@ -181,7 +181,7 @@
                 const favoritosLocais = JSON.parse(localStorage.getItem('favoritos') || '[]');
                 if (favoritosLocais.length > 0) {
                   const syncRequests = favoritosLocais.map(prodId => 
-                    fetch('backend/favoritos_api.php?action=adicionar', {
+                    fetch('api/favoritos_api.php?action=adicionar', {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify({ 

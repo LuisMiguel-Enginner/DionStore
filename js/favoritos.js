@@ -1,7 +1,7 @@
 // Sistema de Favoritos - Versão Corrigida
 class FavoritosSystem {
     constructor() {
-        this.API_URL = 'backend/favoritos_api.php';
+        this.API_URL = 'api/favoritos_api.php';
         this.favoritos = new Set();
         this.isInitialized = false;
         this.currentUser = null;
@@ -40,7 +40,7 @@ class FavoritosSystem {
             }
 
             // Fallback: busca do backend usando sessão
-            const resp = await fetch('backend/get_user_data.php', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
+            const resp = await fetch('api/get_user_data.php', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
             if (resp.ok) {
                 const data = await resp.json();
                 const backendId = parseInt(data.id);

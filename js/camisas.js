@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
         showUserProfile(cached);
       }
       try {
-        const resp = await fetch('backend/get_user_data.php', { method: 'GET', headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
+        const resp = await fetch('api/get_user_data.php', { method: 'GET', headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
         if (resp.ok) {
           const data = await resp.json();
           const userData = {
@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Função de logout
     function logout() {
       try { localStorage.removeItem('userData'); } catch (_) {}
-      window.location.href = 'backend/logout.php';
+      window.location.href = 'api/logout.php';
     }
   
     // Event listeners para dropdown do usuário
