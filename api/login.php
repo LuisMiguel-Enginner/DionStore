@@ -1,4 +1,19 @@
 <?php
+// Debug log
+$logData = "[" . date('Y-m-d H:i:s') . "] Request Method: " . $_SERVER['REQUEST_METHOD'] . "\n";
+$logData .= "Headers: " . json_encode(getallheaders()) . "\n";
+$logData .= "Raw Input: " . file_get_contents('php://input') . "\n";
+file_put_contents('log.txt', $logData, FILE_APPEND);
+
+// CORS Headers (just in case)
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    exit;
+}
+
 session_start();
 header('Content-Type: application/json; charset=utf-8');
 

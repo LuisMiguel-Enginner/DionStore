@@ -152,13 +152,16 @@
           const formData = new FormData(loginForm);
           const params = new URLSearchParams(formData);
 
+          const apiPath = 'api/login.php';
+          console.log('Enviando login para:', apiPath);
           responseMessage.innerHTML = '<div class="alert alert-info">Processando...</div>';
 
-          fetch('api/login.php', {
+          fetch(apiPath, {
             method: 'POST',
             body: params
           })
           .then(async response => {
+            console.log('Response Status:', response.status, response.statusText);
             const text = await response.text();
             try {
               return JSON.parse(text);

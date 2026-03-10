@@ -1,0 +1,5 @@
+[2026-03-10 20:05:22] Login attempt: POST
+[2026-03-10 20:05:36] Login attempt: OPTIONS
+[2026-03-10 20:06:20] Request Method: POST
+Headers: {"User-Agent":"Mozilla\/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsPowerShell\/5.1.26100.7705","Content-Type":"application\/x-www-form-urlencoded;charset=UTF-8","Host":"localhost","Content-Length":"34","Expect":"100-continue","Connection":"Keep-Alive"}
+Raw Input: email=test@test.com&senha=password
