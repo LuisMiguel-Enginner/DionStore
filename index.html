@@ -523,7 +523,7 @@
 
                   function logout() {
                     localStorage.removeItem('userData');
-                    window.location.href = 'login.php';
+                    window.location.href = 'login.html';
                   }
 
                   userProfileIcon?.addEventListener('click', function (e) {
@@ -544,7 +544,7 @@
                       window.location.href = 'meus-dados.html';
                     } else {
                       alert('Você precisa estar logado para acessar seus dados.');
-                      window.location.href = 'login.php';
+                      window.location.href = 'login.html';
                     }
                   });
 
@@ -564,7 +564,7 @@
                         window.location.href = 'meus-dados.html';
                       } else {
                         alert('Você precisa estar logado para acessar seus dados.');
-                        window.location.href = 'login.php';
+                        window.location.href = 'login.html';
                       }
                     });
                   } else {

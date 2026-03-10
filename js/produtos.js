@@ -87,7 +87,7 @@
 
     function logout() {
       localStorage.removeItem('userData');
-      window.location.href = 'login.php';
+      window.location.href = 'login.html';
     }
 
     const userData = JSON.parse(localStorage.getItem('userData'));

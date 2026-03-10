@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', function () {
       } catch (_) {}
       if (!cached) {
         if (userProfileIcon) userProfileIcon.style.display = 'none';
-        window.location.href = 'login.php';
+        window.location.href = 'login.html';
       }
     }
   

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html class="wide wow-animation" lang="pt-br">
+  <head>
+    <title>Login - DION</title>
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
+    <link rel="icon" href="images/dion definitivo branco.png" type="image/dion definitivo branco.png">
+    <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Work+Sans:300,400,500,700,800%7CPoppins:300,400,700">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css" id="main-styles-link">
+    <link rel="stylesheet" href="css/login.css" id="main-styles-link">
+  </head>
+  <body>
+    <div class="preloader">
+      <div class="preloader-logo"><img src="images/dion definitivo branco.png" alt="" width="151" height="44"/>
+      </div>
+      <div class="preloader-body">
+        <div id="loadingProgressG">
+          <div class="loadingProgressG" id="loadingProgressG_1"></div>
+        </div>
+      </div>
+    </div>
+    <div class="page">
+      <header class="section novi-background page-header">
+        <div class="rd-navbar-wrap">
+          <div class="rd-navbar-aside-outer">
+            <div class="rd-navbar-aside">
+              <div class="rd-navbar-panel">
+                <button class="rd-navbar-toggle" data-rd-navbar-toggle="#rd-navbar-nav-wrap-1"><span></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      
+      <section class="auth-wrapper section novi-background section-sm">
+        <div class="container">
+          <div class="auth-container">
+            <div class="auth-image">
+              <div class="auth-image-content">
+                <img src="images/" alt="Imagem decorativa" class="auth-decorative-image" style="max-width: 100%; height: auto; margin-bottom: 105px;">
+                <h2>Bem-vindo à DION</h2>
+                <p>Entre para uma comunidade de skatistas e tenha acesso a produtos exclusivos.</p>
+                <div class="wow-outer button-outer">
+                  <a class="button button-md button-white-outline button-winona restricted-link" href="#">Saiba mais</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="auth-forms">
+              <div class="auth-header">
+                <h3>Acesse sua conta</h3>
+                <p>Entre para continuar</p>
+              </div>
+              
+              <div id="response-message"></div>
+              
+              <form class="auth-form active" id="login-form">
+                <div class="form-group">
+                  <label for="login-email">Email</label>
+                  <input class="form-control" id="login-email" name="email" type="email" placeholder="Seu email" required>
+                </div>
+                <div class="form-group">
+                  <label for="login-password">Senha</label>
+                  <input class="form-control" id="login-password" name="senha" type="password" placeholder="Sua senha" required>
+                </div>
+                
+                <div class="checkbox-container">
+                  <input type="checkbox" id="remember-me" name="remember">
+                  <label for="remember-me">Lembrar-me</label>
+                </div>
+                
+                <a href="recuperar-senha.html" class="forgot-password">Esqueceu a senha?</a>
+                
+                <button type="submit" class="btn-auth">Entrar</button>
+                
+                <div class="or-divider">ou continue com</div>
+                
+                <div class="social-login">
+                  <a href="#" class="social-btn btn-facebook">
+                    <i class="mdi mdi-facebook"></i> Facebook
+                  </a>
+                  <a href="#" class="social-btn btn-google">
+                    <i class="mdi mdi-google"></i> Google
+                  </a>
+                </div>
+                
+                <div class="auth-footer">
+                  Não tem uma conta? <a href="cadastro.html">Cadastre-se</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <footer class="section footer-classic context-dark bg-image" style="background: #2c3e50;">
+        <div class="container">
+          <div class="row row-30">
+            <div class="col-md-4 col-xl-5">
+              <div class="pr-xl-4">
+                <a class="brand" href="index.html"><img class="brand-logo-light" src="images/dion definitivo branco.png" alt="" width="140" height="37"></a>
+                <p>Somos uma loja especializada em produtos para skatistas, oferecendo as melhores marcas e equipamentos de qualidade.</p>
+                <p class="rights"><span>©  </span><span class="copyright-year">2025</span><span> </span><span>DION</span><span>. </span><span>Todos os direitos reservados.</span></p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <h5>Contatos</h5>
+              <dl class="contact-list">
+                <dt>Endereço:</dt>
+                <dd>Rua Miguel Galleigo Pedroelo, Sarutaia, SP 18840-302</dd>
+              </dl>
+              <dl class="contact-list">
+                <dt>Email:</dt>
+                <dd><a href="mailto:#">contato@dionskateshop.com</a></dd>
+              </dl>
+              <dl class="contact-list">
+                <dt>Telefone:</dt>
+                <dd><a href="tel:#">(14) 998364178</a>
+                </dd>
+              </dl>
+            </div>
+            <div class="col-md-4 col-xl-3">
+              <h5>Links</h5>
+              <ul class="nav-list">
+                <li><a href="#" class="restricted-link">Sobre nós</a></li>
+                <li><a href="#" class="restricted-link">Produtos</a></li>
+                <li><a href="#" class="restricted-link">Blog</a></li>
+                <li><a href="#" class="restricted-link">Contato</a></li>
+                <li><a href="#" class="restricted-link">FAQ</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script src="js/core.min.js"></script>
+    <script src="js/script.js"></script>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const loginForm = document.getElementById('login-form');
+        const responseMessage = document.getElementById('response-message');
+
+        loginForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const formData = new FormData(loginForm);
+          const data = {};
+          formData.forEach((value, key) => data[key] = value);
+
+          responseMessage.innerHTML = '<div class="alert alert-info">Processando...</div>';
+
+          fetch('backend/login_api.php', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+          })
+          .then(response => response.json())
+          .then(result => {
+            if (result.success) {
+              responseMessage.innerHTML = `<div class="alert alert-success">${result.message}</div>`;
+              
+              // Salva os dados no localStorage
+              if (result.userData) {
+                localStorage.setItem('userData', JSON.stringify(result.userData));
+              }
+
+              // Sincroniza favoritos locais com o banco antes de redirecionar
+              try {
+                const favoritosLocais = JSON.parse(localStorage.getItem('favoritos') || '[]');
+                if (favoritosLocais.length > 0) {
+                  const syncRequests = favoritosLocais.map(prodId => 
+                    fetch('backend/favoritos_api.php?action=adicionar', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ 
+                        usuario_id: parseInt(result.userData.id), 
+                        produto_id: parseInt(prodId) 
+                      })
+                    })
+                  );
+                  Promise.all(syncRequests).finally(() => {
+                    window.location.href = 'index.html';
+                  });
+                } else {
+                  window.location.href = 'index.html';
+                }
+              } catch (e) {
+                window.location.href = 'index.html';
+              }
+            } else {
+              responseMessage.innerHTML = `<div class="alert alert-danger">${result.error}</div>`;
+            }
+          })
+          .catch(error => {
+            console.error('Erro:', error);
+            responseMessage.innerHTML = '<div class="alert alert-danger">Erro ao processar login. Tente novamente mais tarde.</div>';
+          });
+        });
+
+        // Modal de acesso restrito (mantendo funcionalidade original)
+        const restrictedLinks = document.querySelectorAll('.restricted-link');
+        restrictedLinks.forEach(link => {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Você precisa estar logado para acessar esta página.');
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

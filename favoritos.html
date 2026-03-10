@@ -388,7 +388,7 @@
       if (!userDataStr) {
         hideLoadingScreen();
         alert('Você precisa estar logado para acessar esta página.');
-        window.location.href = 'login.php';
+        window.location.href = 'login.html';
         return false;
       }
 
@@ -400,7 +400,7 @@
         localStorage.removeItem('userData');
         hideLoadingScreen();
         alert('Sessão inválida. Faça login novamente.');
-        window.location.href = 'login.php';
+        window.location.href = 'login.html';
         return false;
       }
 
@@ -408,7 +408,7 @@
         localStorage.removeItem('userData');
         hideLoadingScreen();
         alert('Sessão inválida. Faça login novamente.');
-        window.location.href = 'login.php';
+        window.location.href = 'login.html';
         return false;
       }
 
@@ -421,7 +421,7 @@
       console.error('Erro na verificação de login:', error);
       hideLoadingScreen();
       alert('Erro interno. Tente fazer login novamente.');
-      window.location.href = 'login.php';
+      window.location.href = 'login.html';
       return false;
     }
   }
@@ -688,7 +688,7 @@
   function logout() {
     localStorage.removeItem('userData');
     localStorage.removeItem('favorites');
-    window.location.href = 'login.php';
+    window.location.href = 'login.html';
   }
 
   // Event listeners para o usuário
@@ -712,7 +712,7 @@
       window.location.href = 'meus-dados.html';
     } else {
       alert('Você precisa estar logado para acessar seus dados.');
-      window.location.href = 'login.php';
+      window.location.href = 'login.html';
     }
   });
 

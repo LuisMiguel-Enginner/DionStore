@@ -18,6 +18,6 @@ if (ini_get("session.use_cookies")) {
 session_destroy();
 
 // Redireciona para a página de login ou início
-header("Location: login.php");
+header("Location: ../login.html");
 exit();
 ?>

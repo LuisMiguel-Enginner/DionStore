@@ -1206,8 +1206,8 @@
           <h2>Acesso Restrito</h2>
           <p>Você precisa estar logado para acessar esta página.</p>
           <div class="login-actions">
-            <a href="login.php" class="action-button primary-button">Fazer Login</a>
-            <a href="register.php" class="action-button secondary-button">Criar Conta</a>
+            <a href="login.html" class="action-button primary-button">Fazer Login</a>
+            <a href="cadastro.html" class="action-button secondary-button">Criar Conta</a>
           </div>
         </div>
       </div>
@@ -1272,14 +1272,14 @@
                 .then(() => {
                   showNotification('Você foi desconectado com sucesso!', 'info');
                   setTimeout(() => {
-                    window.location.href = 'login.php';
+                    window.location.href = 'login.html';
                   }, 1500);
                 })
                 .catch(() => {
                   // Mesmo se der erro, redirecionar
                   showNotification('Você foi desconectado!', 'info');
                   setTimeout(() => {
-                    window.location.href = 'login.php';
+                    window.location.href = 'login.html';
                   }, 1500);
                 });
             }

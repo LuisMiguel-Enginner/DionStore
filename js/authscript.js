@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function() {
       formData.append('confirmar_senha', registerConfirm.value);
       
       // Enviar dados para o servidor
-      fetch('cadastrar.php', {
+      fetch('backend/cadastro_api.php', {
         method: 'POST',
         body: formData
       })
@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', function() {
       formData.append('lembrar', rememberMe.checked ? '1' : '0');
       
       // Enviar dados para o servidor
-      fetch('login.php', {
+      fetch('backend/login_api.php', {
         method: 'POST',
         body: formData
       })
