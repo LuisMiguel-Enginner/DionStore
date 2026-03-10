@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html class="wide wow-animation" lang="en">
+
+<head>
+  <title>Favoritos - Dion</title>
+  <meta name="format-detection" content="telephone=no">
+  <meta name="viewport"
+    content="width=device-width height=device-height initial-scale=1.0 maximum-scale=1.0 user-scalable=0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta charset="utf-8">
+  <link rel="icon" href="images/dion definitivo branco.png" type="images/dion definitivo branco.png">
+  <link rel="stylesheet" type="text/css"
+    href="//fonts.googleapis.com/css?family=Work+Sans:300,400,500,700,800%7CPoppins:300,400,700">
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css" id="main-styles-link">
+  <link rel="stylesheet" href="css/index.css" id="main-styles-link">
+  <link rel="stylesheet" href="css/favoritos.css">
+  <link rel="stylesheet" href="backend/favoritos.php">
+  <script src="js/favoritos.js" defer></script>
+
+</head>
+
+<body>
+  <!-- Loading screen -->
+  <div id="loadingScreen"
+    style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 9999; color: white;">
+    <div style="text-align: center;">
+      <div
+        style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 50px; height: 50px; animation: spin 2s linear infinite; margin: 0 auto 20px;">
+      </div>
+      <p>Carregando seus favoritos...</p>
+    </div>
+  </div>
+
+  <style>
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+
+  <!-- Painel superior atualizado -->
+  <div class="top-panel">
+    <!-- Menu hambúrguer à esquerda -->
+    <div class="hamburger-menu" id="hamburgerMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Logo centralizada -->
+    <div class="top-panel-logo">
+      <a href="index.html">
+        <img src="images/dion definitivo branco.png" alt="Dion Logo">
+      </a>
+    </div>
+
+    <!-- Área direita com ícones -->
+    <div class="top-panel-right">
+      <!-- Ícone de Favoritos -->
+      <a href="favoritos.html" class="icon-button active" id="favoritesIcon" title="Favoritos">
+        <i class="mdi mdi-heart"></i>
+        <span class="icon-badge" id="favoritesBadge" style="display: none;">0</span>
+      </a>
+
+      <!-- Ícone do Carrinho -->
+      <a href="carrinho.html" class="icon-button" id="cartIcon" title="Carrinho">
+        <i class="mdi mdi-shopping-cart"></i>
+        <span class="icon-badge" id="cartBadge">0</span>
+      </a>
+
+      <!-- Avatar do usuário -->
+      <div class="user-avatar" id="userProfileIcon" style="display: none;">
+        <span id="userInitials">U</span>
+      </div>
+    </div>
+
+    <!-- Dropdown do usuário -->
+    <div class="user-dropdown" id="userDropdown">
+      <div class="user-info">
+        <div class="user-name" id="userName">Nome do Usuário</div>
+        <div class="user-email" id="userEmail">email@exemplo.com</div>
+        <div class="user-location">
+          <span class="icon novi-icon mdi mdi-map-marker"></span>
+          <span id="userLocation">Sarutaia, SP</span>
+        </div>
+      </div>
+
+      <ul class="menu-options">
+        <li>
+          <a href="index.html">
+            <span class="icon novi-icon mdi mdi-home"></span>
+            Menu Principal
+          </a>
+        </li>
+        <li>
+          <a href="produtos.html">
+            <span class="icon novi-icon mdi mdi-shopping"></span>
+            Produtos
+          </a>
+        </li>
+        <li>
+          <a href="meus-dados.php" id="myDataLink">
+            <span class="icon novi-icon mdi mdi-account"></span>
+            Meus Dados
+          </a>
+        </li>
+        <li>
+          <a href="pedidos.html">
+            <span class="icon novi-icon mdi mdi-package-variant"></span>
+            Meus Pedidos
+          </a>
+        </li>
+        <li>
+          <a href="favoritos.html" class="active">
+            <span class="icon novi-icon mdi mdi-heart"></span>
+            Favoritos
+          </a>
+        </li>
+      </ul>
+
+      <button class="logout-btn" id="logoutBtn">Sair</button>
+    </div>
+  </div>
+
+  <!-- Menu lateral -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <div class="side-menu" id="sideMenu">
+    <div class="side-menu-content">
+      <h3>Menu</h3>
+      <ul class="side-menu-nav">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="about-us.html">Sobre Nós</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        <li><a href="contacts.html">Contato</a></li>
+        <li><a href="pedidos.html">Meus Pedidos</a></li>
+        <li><a href="favoritos.html" class="active">Favoritos</a></li>
+        <li><a href="carrinho.html">Carrinho</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page">
+    <!-- Header da página de favoritos -->
+    <section class="favorites-header">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h1 class="text-white font-weight-bold mb-3">
+              <i class="mdi mdi-heart text-danger"></i> Meus Favoritos
+            </h1>
+            <p class="text-white-50 mb-0">Aqui estão todos os produtos que você marcou como favoritos</p>
+          </div>
+          <div class="col-md-4">
+            <div class="favorites-stats text-white">
+              <div class="stat-item">
+                <span>Total de Favoritos:</span>
+                <span class="favorites-count" id="totalFavorites">0</span>
+              </div>
+              <div class="stat-item">
+                <span>Valor Total:</span>
+                <span class="favorites-count" id="totalValue">R$ 0,00</span>
+              </div>
+              <div class="stat-item">
+                <span>Economia Possível:</span>
+                <span class="favorites-count text-success" id="totalSavings">R$ 0,00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conteúdo principal -->
+    <section class="favorites-container">
+      <div class="container">
+        <!-- Filtros -->
+        <div class="filter-options">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="roupas">Roupas</button>
+          <button class="filter-btn" data-filter="skates">Skates</button>
+          <button class="filter-btn" data-filter="acessorios">Acessórios</button>
+          <button class="filter-btn" data-filter="promocao">Em Promoção</button>
+        </div>
+
+        <!-- Ações dos favoritos -->
+        <div class="favorites-actions" id="favoritesActions" style="display: none;">
+          <button class="btn-add-all-cart" id="addAllToCart">
+            <i class="mdi mdi-cart-plus"></i> Adicionar Todos ao Carrinho
+          </button>
+          <button class="btn-clear-all" id="clearAllFavorites">
+            <i class="mdi mdi-delete"></i> Limpar Todos os Favoritos
+          </button>
+        </div>
+
+        <!-- Grid de produtos favoritos -->
+        <div class="favorites-grid" id="favoritesGrid" style="display: none;">
+          <!-- Os produtos serão carregados dinamicamente via JavaScript -->
+        </div>
+
+        <!-- Estado vazio -->
+        <div class="empty-favorites" id="emptyFavorites" style="display: none;">
+          <div class="empty-favorites-icon">
+            <i class="mdi mdi-heart-outline"></i>
+          </div>
+          <h3>Nenhum produto nos favoritos</h3>
+          <p>Você ainda não adicionou produtos aos seus favoritos.</p>
+          <p>Explore nossa coleção e adicione os produtos que mais gostar!</p>
+          <a href="produtos.html" class="button button-primary button-winona button-md">
+            Explorar Produtos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section novi-background footer-advanced bg-gray-700">
+      <div class="footer-advanced-main">
+        <div class="container">
+          <div class="row row-50">
+            <div class="col-lg-4">
+              <h5 class="font-weight-bold text-uppercase text-white">Sobre nós</h5>
+              <p class="footer-advanced-text">Dion é uma loja que está se estruturando agora, mas veio para trazer a
+                arte do Street e da nossa moda. Dion promete ter a sua confiança para poder te trazer satisfação.</p>
+            </div>
+            <div class="col-sm-7 col-md-5 col-lg-4">
+              <h5 class="font-weight-bold text-uppercase text-white">Siga a gente nas redes sociais</h5>
+              <article class="post-inline">
+                <p class="post-inline-title"><a href="#">@dionoficial - Acompanhe nossas novidades</a></p>
+                <ul class="post-inline-meta">
+                  <li>Dion</li>
+                  <li><a href="#">2 dias atrás</a></li>
+                </ul>
+              </article>
+            </div>
+            <div class="col-sm-5 col-md-7 col-lg-4">
+              <h5 class="font-weight-bold text-uppercase text-white">Galeria</h5>
+              <div class="row row-x-10">
+                <div class="col-3 col-sm-4 col-md-3">
+                  <img class="thumbnail-minimal-image" src="images/shapes.png" alt="Imagem da galeria" />
+                </div>
+                <div class="col-3 col-sm-4 col-md-3">
+                  <img class="thumbnail-minimal-image" src="images/product-1.jpg" alt="Produto em destaque" />
+                </div>
+                <div class="col-3 col-sm-4 col-md-3">
+                  <img class="thumbnail-minimal-image" src="images/product-2.jpg" alt="Produto em destaque" />
+                </div>
+                <div class="col-3 col-sm-4 col-md-3">
+                  <img class="thumbnail-minimal-image" src="images/product-3.jpg" alt="Produto em destaque" />
+                </div>
+                <div class="col-3 col-sm-4 col-md-3">
+                  <img class="thumbnail-minimal-image" src="images/product-4.jpg" alt="Produto em destaque" />
+                </div>
+                <div class="col-3 col-sm-4 col-md-3">
+                  <img class="thumbnail-minimal-image" src="images/product-5.jpg" alt="Produto em destaque" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-advanced-aside">
+        <div class="container">
+          <div class="footer-advanced-layout">
+            <div>
+              <ul class="list-nav">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="about-us.html">Sobre</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="contacts.html">Contato</a></li>
+              </ul>
+            </div>
+            <div>
+              <ul class="foter-social-links">
+                <li><a class="icon novi-icon icon-md icon-circle icon-secondary-5-filled mdi mdi-facebook" href="#"></a>
+                </li>
+                <li><a class="icon novi-icon icon-md icon-circle icon-secondary-5-filled mdi mdi-twitter" href="#"></a>
+                </li>
+                <li><a class="icon novi-icon icon-md icon-circle icon-secondary-5-filled mdi mdi-instagram"
+                    href="#"></a></li>
+                <li><a class="icon novi-icon icon-md icon-circle icon-secondary-5-filled mdi mdi-google-plus"
+                    href="#"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <hr>
+      </div>
+
+      <div class="footer-advanced-aside">
+        <div class="container">
+          <div class="footer-advanced-layout">
+            <div class="footer-advanced-copyright">
+              <p>&copy; <span class="copyright-year">2024</span> Dion. Todos os direitos reservados.</p>
+            </div>
+            <div>
+              <p><a href="privacy-policy.html">Política de Privacidade</a> | <a href="terms-of-service.html">Termos de
+                  Serviço</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+  // Elementos do menu hambúrguer
+  const hamburgerMenu = document.getElementById('hamburgerMenu');
+  const sideMenu = document.getElementById('sideMenu');
+  const menuOverlay = document.getElementById('menuOverlay');
+
+  // Elementos do dropdown do usuário
+  const userProfileIcon = document.getElementById('userProfileIcon');
+  const userDropdown = document.getElementById('userDropdown');
+  const userInitials = document.getElementById('userInitials');
+  const userName = document.getElementById('userName');
+  const userEmail = document.getElementById('userEmail');
+  const userLocation = document.getElementById('userLocation');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const myDataLink = document.getElementById('myDataLink');
+
+  // Elementos específicos dos favoritos
+  const loadingScreen = document.getElementById('loadingScreen');
+  const favoritesGrid = document.getElementById('favoritesGrid');
+  const emptyFavorites = document.getElementById('emptyFavorites');
+  const favoritesActions = document.getElementById('favoritesActions');
+  const totalFavorites = document.getElementById('totalFavorites');
+  const totalValue = document.getElementById('totalValue');
+  const totalSavings = document.getElementById('totalSavings');
+  let currentFavorites = [];
+
+  // Função para remover a tela de loading
+  function hideLoadingScreen() {
+    if (loadingScreen) {
+      loadingScreen.style.display = 'none';
+    }
+  }
+
+  // Função para abrir/fechar menu lateral
+  function toggleSideMenu() {
+    hamburgerMenu.classList.toggle('active');
+    sideMenu.classList.toggle('active');
+    menuOverlay.classList.toggle('active');
+
+    // Previne scroll do body quando menu está aberto
+    if (sideMenu.classList.contains('active')) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+  }
+
+  // Função para fechar menu lateral
+  function closeSideMenu() {
+    hamburgerMenu.classList.remove('active');
+    sideMenu.classList.remove('active');
+    menuOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Event listeners para menu hambúrguer
+  hamburgerMenu?.addEventListener('click', toggleSideMenu);
+  menuOverlay?.addEventListener('click', closeSideMenu);
+
+  // Fechar menu ao clicar em um link
+  const sideMenuLinks = sideMenu?.querySelectorAll('a');
+  sideMenuLinks?.forEach(link => {
+    link.addEventListener('click', closeSideMenu);
+  });
+
+  // Função para verificar login do usuário
+  function checkUserLogin() {
+    try {
+      const userDataStr = localStorage.getItem('userData');
+
+      if (!userDataStr) {
+        hideLoadingScreen();
+        alert('Você precisa estar logado para acessar esta página.');
+        window.location.href = 'login.php';
+        return false;
+      }
+
+      let userData;
+      try {
+        userData = JSON.parse(userDataStr);
+      } catch (e) {
+        console.error('Erro ao ler dados do usuário:', e);
+        localStorage.removeItem('userData');
+        hideLoadingScreen();
+        alert('Sessão inválida. Faça login novamente.');
+        window.location.href = 'login.php';
+        return false;
+      }
+
+      if (!userData.nome || !userData.email) {
+        localStorage.removeItem('userData');
+        hideLoadingScreen();
+        alert('Sessão inválida. Faça login novamente.');
+        window.location.href = 'login.php';
+        return false;
+      }
+
+      // Se chegou até aqui, o usuário está logado corretamente
+      showUserProfile(userData);
+      loadFavorites(userData);
+      return true;
+
+    } catch (error) {
+      console.error('Erro na verificação de login:', error);
+      hideLoadingScreen();
+      alert('Erro interno. Tente fazer login novamente.');
+      window.location.href = 'login.php';
+      return false;
+    }
+  }
+
+  // Função para mostrar perfil do usuário
+  function showUserProfile(userData) {
+    if (userProfileIcon) {
+      userProfileIcon.style.display = 'block';
+
+      // Criar iniciais do nome
+      const nameParts = userData.nome.trim().split(' ');
+      if (userInitials) {
+        userInitials.textContent = nameParts.length > 1
+          ? nameParts[0][0] + nameParts[nameParts.length - 1][0]
+          : userData.nome[0];
+      }
+
+      // Preencher dados do dropdown
+      if (userName) userName.textContent = userData.nome || 'Usuário';
+      if (userEmail) userEmail.textContent = userData.email || 'email@exemplo.com';
+
+      if (userData.cidade && userData.estado && userLocation) {
+        userLocation.textContent = `${userData.cidade}, ${userData.estado}`;
+      }
+    }
+  }
+
+  // Função para carregar favoritos (prioriza servidor)
+  function loadFavorites(userData) {
+    try {
+      const uid = parseInt(userData && userData.id);
+      if (uid) {
+        fetch(`backend/favoritos_api.php?action=listar&usuario_id=${uid}`, { method: 'GET', credentials: 'same-origin' })
+          .then(resp => resp.json())
+          .then(data => {
+            hideLoadingScreen();
+            if (data && data.success && data.data && Array.isArray(data.data.favoritos)) {
+              const favorites = data.data.favoritos.map(mapBackendFavoriteToUI);
+              currentFavorites = favorites;
+              if (currentFavorites.length === 0) {
+                showEmptyFavorites();
+              } else {
+                showFavorites(currentFavorites);
+              }
+              updateFavoritesStats(currentFavorites);
+            } else {
+              const favorites = getLocalFavorites();
+              currentFavorites = favorites;
+              if (currentFavorites.length === 0) {
+                showEmptyFavorites();
+              } else {
+                showFavorites(currentFavorites);
+              }
+              updateFavoritesStats(currentFavorites);
+            }
+          })
+          .catch(() => {
+            hideLoadingScreen();
+            const favorites = getLocalFavorites();
+            currentFavorites = favorites;
+            if (currentFavorites.length === 0) {
+              showEmptyFavorites();
+            } else {
+              showFavorites(currentFavorites);
+            }
+            updateFavoritesStats(currentFavorites);
+          });
+      } else {
+        hideLoadingScreen();
+        const favorites = getLocalFavorites();
+        currentFavorites = favorites;
+        if (currentFavorites.length === 0) {
+          showEmptyFavorites();
+        } else {
+          showFavorites(currentFavorites);
+        }
+        updateFavoritesStats(currentFavorites);
+      }
+    } catch (error) {
+      console.error('Erro ao carregar favoritos:', error);
+      hideLoadingScreen();
+      const favorites = getLocalFavorites();
+      currentFavorites = favorites;
+      if (currentFavorites.length === 0) {
+        showEmptyFavorites();
+      } else {
+        showFavorites(currentFavorites);
+      }
+      updateFavoritesStats(currentFavorites);
+    }
+  }
+
+  // Fallback local: une chaves 'favorites' e 'favoritos'
+  function getLocalFavorites() {
+    try {
+      const favObjs = JSON.parse(localStorage.getItem('favorites') || '[]');
+      const favIds = JSON.parse(localStorage.getItem('favoritos') || '[]');
+      const idSet = new Set((Array.isArray(favIds) ? favIds : []).filter(Boolean));
+      const byObj = Array.isArray(favObjs) ? favObjs : [];
+      const normalized = byObj.map(mapLocalFavoriteToUI);
+      // Adiciona ids que não estão presentes como objetos
+      const extra = Array.from(idSet).filter(id => !normalized.find(x => String(x.id) === String(id))).map(id => ({
+        id: parseInt(id),
+        image: 'images/placeholder.jpg',
+        name: 'Produto',
+        price: 0,
+        originalPrice: null,
+        discount: null,
+        category: 'outros'
+      }));
+      return normalized.concat(extra);
+    } catch (_) {
+      return [];
+    }
+  }
+
+  // Mapeia entrada do servidor para estrutura de UI
+  function mapBackendFavoriteToUI(row) {
+    const price = parseFloat(row.preco ?? row.preco_promocional ?? row.produto_preco ?? 0) || 0;
+    const orig = row.preco_original ?? row.produto_preco_original ?? null;
+    const originalPrice = (orig !== null && orig !== undefined) ? parseFloat(orig) : null;
+    let discount = null;
+    if (originalPrice && originalPrice > price) {
+      discount = Math.round(100 - (price / originalPrice) * 100);
+    } else if (row.desconto_porcentagem) {
+      discount = parseInt(row.desconto_porcentagem);
+    }
+    return {
+      id: parseInt(row.id_produto ?? row.id ?? 0),
+      image: row.imagem ?? row.url_imagem ?? '',
+      name: row.produto_nome ?? row.nome ?? 'Produto',
+      price: price,
+      originalPrice: originalPrice,
+      discount: discount,
+      category: row.categoria ?? row.produto_categoria ?? 'outros'
+    };
+  }
+
+  // Mapeia entrada local 'favorites' para estrutura de UI
+  function mapLocalFavoriteToUI(item) {
+    return {
+      id: parseInt(item.id),
+      image: item.image || item.url_imagem || '',
+      name: item.name || item.nome || 'Produto',
+      price: parseFloat(item.price ?? item.preco ?? 0) || 0,
+      originalPrice: item.originalPrice ?? item.preco_original ?? null,
+      discount: item.discount ?? null,
+      category: item.category || item.categoria || 'outros'
+    };
+  }
+
+  // Função para mostrar estado vazio
+  function showEmptyFavorites() {
+    if (emptyFavorites) {
+      emptyFavorites.style.display = 'block';
+    }
+    if (favoritesGrid) {
+      favoritesGrid.style.display = 'none';
+    }
+    if (favoritesActions) {
+      favoritesActions.style.display = 'none';
+    }
+  }
+
+  // Função para mostrar favoritos
+  function showFavorites(favorites) {
+    if (favoritesGrid) {
+      favoritesGrid.style.display = 'grid';
+      favoritesGrid.innerHTML = generateFavoritesHTML(favorites);
+    }
+    if (emptyFavorites) {
+      emptyFavorites.style.display = 'none';
+    }
+    if (favoritesActions) {
+      favoritesActions.style.display = 'flex';
+    }
+  }
+
+  // Função para gerar HTML dos favoritos
+  function generateFavoritesHTML(favorites) {
+    return favorites.map(item => `
+      <div class="favorite-card" data-category="${item.category || 'outros'}">
+        <div class="favorite-card-image">
+          <img src="${item.image || 'images/placeholder.jpg'}" alt="${item.name || 'Produto'}" onerror="this.src='images/placeholder.jpg'">
+          ${item.discount ? `<div class="discount-badge">-${item.discount}%</div>` : ''}
+        </div>
+        <div class="favorite-card-content">
+          <h3 class="favorite-card-title">${item.name || 'Produto sem nome'}</h3>
+          <p class="favorite-card-category">${item.category || 'Categoria'}</p>
+          <div class="favorite-card-price">
+            ${item.originalPrice ? `<span class="original-price">R$ ${Number(item.originalPrice).toFixed(2)}</span>` : ''}
+            <span class="current-price">R$ ${Number(item.price || 0).toFixed(2)}</span>
+          </div>
+          <div class="favorite-card-actions">
+            <button class="btn-remove-favorite" onclick="removeFavorite('${item.id}')">
+              <i class="mdi mdi-heart-off"></i>
+            </button>
+            <button class="btn-add-cart" onclick="addToCart('${item.id}')">
+              <i class="mdi mdi-cart-plus"></i>
+            </button>
+            <button class="btn-view-product" onclick="viewProduct('${item.id}')">
+              <i class="mdi mdi-eye"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Função para atualizar estatísticas dos favoritos
+  function updateFavoritesStats(favorites) {
+    const total = favorites.reduce((sum, item) => sum + (item.price || 0), 0);
+    const savings = favorites.reduce((sum, item) => {
+      const originalPrice = item.originalPrice || item.price || 0;
+      const currentPrice = item.price || 0;
+      return sum + (originalPrice - currentPrice);
+    }, 0);
+
+    if (totalFavorites) totalFavorites.textContent = favorites.length;
+    if (totalValue) totalValue.textContent = `R$ ${total.toFixed(2)}`;
+    if (totalSavings) totalSavings.textContent = `R$ ${Math.max(0, savings).toFixed(2)}`;
+  }
+
+  function removeFavorite(id) {
+    const pid = parseInt(id);
+    if (!pid) return;
+    let uid = null;
+    try {
+      const u = JSON.parse(localStorage.getItem('userData') || 'null');
+      if (u && u.id) uid = parseInt(u.id);
+    } catch (_) {}
+    const doLocalUpdate = () => {
+      currentFavorites = currentFavorites.filter(function (x) { return String(x.id) !== String(pid); });
+      let favObjs = [];
+      let favIds = [];
+      try { favObjs = JSON.parse(localStorage.getItem('favorites') || '[]'); } catch (_) {}
+      try { favIds = JSON.parse(localStorage.getItem('favoritos') || '[]'); } catch (_) {}
+      favObjs = Array.isArray(favObjs) ? favObjs.filter(function (x) { return String(x.id) !== String(pid); }) : [];
+      favIds = Array.isArray(favIds) ? favIds.filter(function (x) { return String(x) !== String(pid); }) : [];
+      try { localStorage.setItem('favorites', JSON.stringify(favObjs)); } catch (_) {}
+      try { localStorage.setItem('favoritos', JSON.stringify(favIds)); } catch (_) {}
+      if (currentFavorites.length > 0) { showFavorites(currentFavorites); } else { showEmptyFavorites(); }
+      updateFavoritesStats(currentFavorites);
+      if (typeof window.updateFavoritesBadge === 'function') window.updateFavoritesBadge();
+    };
+    if (uid) {
+      fetch('backend/favoritos_api.php?action=remover&usuario_id=' + uid + '&produto_id=' + pid, { method: 'GET', credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function () { doLocalUpdate(); })
+        .catch(function () { doLocalUpdate(); });
+    } else {
+      doLocalUpdate();
+    }
+  }
+
+  // Função para toggle do dropdown do usuário
+  function toggleUserDropdown() {
+    if (userDropdown) {
+      userDropdown.classList.toggle('active');
+    }
+  }
+
+  // Função para logout
+  function logout() {
+    localStorage.removeItem('userData');
+    localStorage.removeItem('favorites');
+    window.location.href = 'login.php';
+  }
+
+  // Event listeners para o usuário
+  userProfileIcon?.addEventListener('click', function (e) {
+    e.stopPropagation();
+    toggleUserDropdown();
+  });
+
+  // Fechar dropdown ao clicar fora
+  document.addEventListener('click', function (event) {
+    if (userDropdown?.classList.contains('active') && !userProfileIcon?.contains(event.target)) {
+      userDropdown.classList.remove('active');
+    }
+  });
+
+  // Link "Meus Dados"
+  myDataLink?.addEventListener('click', function (e) {
+    e.preventDefault();
+    const userData = JSON.parse(localStorage.getItem('userData') || 'null');
+    if (userData) {
+      window.location.href = 'meus-dados.html';
+    } else {
+      alert('Você precisa estar logado para acessar seus dados.');
+      window.location.href = 'login.php';
+    }
+  });
+
+  // Botão de logout
+  logoutBtn?.addEventListener('click', logout);
+
+  // Funções globais para ações dos favoritos
+  window.removeFavorite = function (id) {
+    if (confirm('Tem certeza que deseja remover este item dos favoritos?')) {
+      let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+      favorites = favorites.filter(item => item.id !== id);
+      localStorage.setItem('favorites', JSON.stringify(favorites));
+      
+      if (favorites.length === 0) {
+        showEmptyFavorites();
+      } else {
+        showFavorites(favorites);
+      }
+      updateFavoritesStats(favorites);
+    }
+  };
+
+  window.addToCart = function (id) {
+    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    const item = favorites.find(fav => fav.id === id);
+    
+    if (item) {
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const existingItem = cart.find(cartItem => cartItem.id === id);
+      
+      if (existingItem) {
+        existingItem.quantity = (existingItem.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+      
+      // Atualizar badge do carrinho se existir
+      const cartBadge = document.getElementById('cartBadge');
+      if (cartBadge) {
+        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        cartBadge.textContent = totalItems;
+      }
+      
+      alert('Produto adicionado ao carrinho!');
+    }
+  };
+
+  window.viewProduct = function (id) {
+    window.location.href = `produto-detalhes.html?id=${id}`;
+  };
+
+  // Filtros de favoritos
+  const filterButtons = document.querySelectorAll('.filter-btn');
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', function () {
+      // Remove active de todos os botões
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      // Adiciona active ao botão clicado
+      this.classList.add('active');
+
+      const filter = this.getAttribute('data-filter');
+      const favoriteCards = document.querySelectorAll('.favorite-card');
+
+      favoriteCards.forEach(card => {
+        if (filter === 'todos') {
+          card.style.display = 'block';
+        } else {
+          const categories = card.getAttribute('data-category');
+          if (categories && categories.includes(filter)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        }
+      });
+    });
+  });
+
+  // Ações dos favoritos
+  document.getElementById('addAllToCart')?.addEventListener('click', function () {
+    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    
+    if (favorites.length === 0) {
+      alert('Não há produtos nos favoritos para adicionar ao carrinho.');
+      return;
+    }
+
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    
+    favorites.forEach(item => {
+      const existingItem = cart.find(cartItem => cartItem.id === item.id);
+      if (existingItem) {
+        existingItem.quantity = (existingItem.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+    });
+    
+    localStorage.setItem('cart', JSON.stringify(cart));
+    
+    // Atualizar badge do carrinho
+    const cartBadge = document.getElementById('cartBadge');
+    if (cartBadge) {
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      cartBadge.textContent = totalItems;
+    }
+    
+    alert(`${favorites.length} produtos foram adicionados ao carrinho!`);
+  });
+
+  document.getElementById('clearAllFavorites')?.addEventListener('click', function () {
+    if (confirm('Tem certeza que deseja limpar todos os favoritos?')) {
+      localStorage.setItem('favorites', JSON.stringify([]));
+      showEmptyFavorites();
+      updateFavoritesStats([]);
+      alert('Todos os favoritos foram removidos!');
+    }
+  });
+
+  // Inicializar a página
+  checkUserLogin();
+});
+  </script>
+  <script src="js/favoritos.js" defer></script>
+</body>
+
+</html>
