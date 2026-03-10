@@ -41,7 +41,7 @@
           <div class="auth-container">
             <div class="auth-image">
               <div class="auth-image-content">
-                <img src="images/" alt="Imagem decorativa" class="auth-decorative-image" style="max-width: 100%; height: auto; margin-bottom: 105px;">
+                <img src="images/skate.jpg" alt="Imagem decorativa" class="auth-decorative-image" style="max-width: 100%; height: auto; margin-bottom: 105px;">
                 <h2>Bem-vindo à DION</h2>
                 <p>Entre para uma comunidade de skatistas e tenha acesso a produtos exclusivos.</p>
                 <div class="wow-outer button-outer">
@@ -150,19 +150,19 @@
           e.preventDefault();
           
           const formData = new FormData(loginForm);
-          const data = {};
-          formData.forEach((value, key) => data[key] = value);
 
           responseMessage.innerHTML = '<div class="alert alert-info">Processando...</div>';
 
           fetch('backend/login_api.php', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(data)
+            body: formData
           })
-          .then(response => response.json())
+          .then(response => {
+            if (!response.ok) {
+              throw new Error('Erro na requisição: ' + response.statusText);
+            }
+            return response.json();
+          })
           .then(result => {
             if (result.success) {
               responseMessage.innerHTML = `<div class="alert alert-success">${result.message}</div>`;

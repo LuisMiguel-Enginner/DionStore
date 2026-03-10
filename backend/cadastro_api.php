@@ -11,15 +11,15 @@ $input = file_get_contents('php://input');
 $data = json_decode($input, true);
 
 // Se não for JSON, tenta pegar do $_POST
-$nome = trim($data['nome'] ?? $_POST['nome'] ?? '');
-$usuario = trim($data['usuario'] ?? $_POST['usuario'] ?? '');
-$email = trim($data['email'] ?? $_POST['email'] ?? '');
-$senha_raw = $data['senha'] ?? $_POST['senha'] ?? '';
-$telefone = trim($data['telefone'] ?? $_POST['telefone'] ?? '');
-$endereco = trim($data['endereco'] ?? $_POST['endereco'] ?? '');
-$cidade = trim($data['cidade'] ?? $_POST['cidade'] ?? '');
-$estado = trim($data['estado'] ?? $_POST['estado'] ?? '');
-$cep = trim($data['cep'] ?? $_POST['cep'] ?? '');
+$nome = trim($_POST['nome'] ?? $data['nome'] ?? '');
+$usuario = trim($_POST['usuario'] ?? $data['usuario'] ?? '');
+$email = trim($_POST['email'] ?? $data['email'] ?? '');
+$senha_raw = $_POST['senha'] ?? $data['senha'] ?? '';
+$telefone = trim($_POST['telefone'] ?? $data['telefone'] ?? '');
+$endereco = trim($_POST['endereco'] ?? $data['endereco'] ?? '');
+$cidade = trim($_POST['cidade'] ?? $data['cidade'] ?? '');
+$estado = trim($_POST['estado'] ?? $data['estado'] ?? '');
+$cep = trim($_POST['cep'] ?? $data['cep'] ?? '');
 
 if (empty($nome) || empty($usuario) || empty($email) || empty($senha_raw)) {
     echo json_encode(['success' => false, 'error' => 'Por favor, preencha os campos obrigatórios (Nome, Usuário, Email e Senha).']);

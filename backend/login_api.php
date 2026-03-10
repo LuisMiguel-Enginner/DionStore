@@ -12,8 +12,8 @@ $input = file_get_contents('php://input');
 $data = json_decode($input, true);
 
 // Se não for JSON, tenta pegar do $_POST
-$email = trim($data['email'] ?? $_POST['email'] ?? '');
-$password = $data['senha'] ?? $_POST['senha'] ?? '';
+$email = trim($_POST['email'] ?? $data['email'] ?? '');
+$password = $_POST['senha'] ?? $data['senha'] ?? '';
 
 if (empty($email) || empty($password)) {
     echo json_encode(['success' => false, 'error' => 'Por favor, preencha todos os campos!']);

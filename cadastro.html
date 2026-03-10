@@ -268,19 +268,19 @@
           }
 
           const formData = new FormData(cadastroForm);
-          const data = {};
-          formData.forEach((value, key) => data[key] = value);
 
           responseMessage.innerHTML = '<div class="alert alert-info">Processando cadastro...</div>';
 
           fetch('backend/cadastro_api.php', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(data)
+            body: formData
           })
-          .then(response => response.json())
+          .then(response => {
+            if (!response.ok) {
+              throw new Error('Erro na requisição: ' + response.statusText);
+            }
+            return response.json();
+          })
           .then(result => {
             if (result.success) {
               responseMessage.innerHTML = `<div class="alert alert-success">${result.message}</div>`;
