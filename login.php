@@ -10,12 +10,12 @@ require_once 'backend/login.php';
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta charset="utf-8">
-    <link rel="icon" href="images/dion definitivo branco.png" type="image/dion definitivo branco.png">
+    <link rel="icon" href="/images/dion definitivo branco.png" type="image/dion definitivo branco.png">
     <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Work+Sans:300,400,500,700,800%7CPoppins:300,400,700">
-    <link rel="stylesheet" href="css/bootstrap.css">
-    <link rel="stylesheet" href="css/fonts.css">
-    <link rel="stylesheet" href="css/style.css" id="main-styles-link">
-    <link rel="stylesheet" href="css/login.css" id="main-styles-link">
+    <link rel="stylesheet" href="/css/bootstrap.css">
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/style.css" id="main-styles-link">
+    <link rel="stylesheet" href="/css/login.css" id="main-styles-link">
   </head>
   <body>
     <div class="preloader">
