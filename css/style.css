@@ -120,7 +120,7 @@ h1, h2, h3, h4, h5, h6, [class^='heading-'] {
 }
 
 h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover, h5 a:hover, h6 a:hover, [class^='heading-'] a:hover {
-	color: #007bff;
+	color: #ff0000;
 }
 
 h1 span, h2 span, h3 span, h4 span, h5 span, h6 span, [class^='heading-'] span {
@@ -128,7 +128,7 @@ h1 span, h2 span, h3 span, h4 span, h5 span, h6 span, [class^='heading-'] span {
 }
 
 h1 span[data-toggle='modal'], h2 span[data-toggle='modal'], h3 span[data-toggle='modal'], h4 span[data-toggle='modal'], h5 span[data-toggle='modal'], h6 span[data-toggle='modal'], [class^='heading-'] span[data-toggle='modal'] {
-	border-bottom: 2px dashed rgba(0, 123, 255, 0.3);
+	border-bottom: 2px dashed rgba(255, 0, 0, 0.3);
 	cursor: pointer;
 }
 
@@ -2070,38 +2070,38 @@ button {
 
 .button.button-primary, .button.button-primary:focus {
 	color: #fff;
-	background-color: #007bff;
-	border-color: #007bff;
+	background-color: #ff0000;
+	border-color: #ff0000;
 }
 
 .button.button-primary:hover, .button.button-primary:active {
 	color: #fff;
-	background-color: #232426;
-	border-color: #232426;
+	background-color: #000000;
+	border-color: #000000;
 }
 
 html .button.button-primary-lighten, html .button.button-primary-lighten:focus {
 	color: #fff;
-	background-color: #007bff;
-	border-color: #007bff;
+	background-color: #ff0000;
+	border-color: #ff0000;
 }
 
 html .button.button-primary-lighten:hover, html .button.button-primary-lighten:active {
 	color: #fff;
-	background-color: #232426;
-	border-color: #232426;
+	background-color: #000000;
+	border-color: #000000;
 }
 
 .button-accent-outline, .button-accent-outline:focus {
 	color: #151515;
 	background-color: transparent;
-	border-color: #007bff;
+	border-color: #ff0000;
 }
 
 .button-accent-outline:hover, .button-accent-outline:active {
 	color: #fff;
-	background-color: #007bff;
-	border-color: #007bff;
+	background-color: #ff0000;
+	border-color: #ff0000;
 }
 
 .button-primary-outline, .button-primary-outline:focus {
@@ -2112,8 +2112,8 @@ html .button.button-primary-lighten:hover, html .button.button-primary-lighten:a
 
 .button-primary-outline:hover, .button-primary-outline:active {
 	color: #fff;
-	background-color: #007bff;
-	border-color: #007bff;
+	background-color: #ff0000;
+	border-color: #ff0000;
 }
 
 .button-gray-bordered {
@@ -8421,16 +8421,15 @@ html [class*='section-'].section-bottom-0 {
 * Accent Backgrounds
 */
 .bg-primary {
-	background-color: #007bff;
+	background-color: #000000;
 }
 
 .bg-primary-darker {
-	background-color: #29293a;
+	background-color: #121212;
 }
 
-/**
-* Background Image
-*/
+
+
 [class*='bg-'] {
 	background-size: cover;
 	background-position: center center;
